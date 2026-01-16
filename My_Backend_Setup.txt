@@ -1,0 +1,27 @@
+npm install express mongoose dotenv cors helmet xss-clean hpp express-mongo-sanitize express-rate-limit bcryptjs jsonwebtoken joi winston morgan
+
+
+1. The Foundation
+
+express: The standard web server.
+mongoose: Strict data modeling for MongoDB (keeps data clean).
+dotenv: Manages secrets (API keys) securely.
+
+2. The Security Shield (Your Cybersecurity Edge)
+
+helmet: Hides server info and sets secure headers.
+cors: Controls who can talk to your API.
+express-rate-limit: Stops hackers from brute-forcing passwords.
+xss-clean: Cleans user input to prevent script attacks.
+hpp: Prevents "Parameter Pollution" attacks.
+express-mongo-sanitize: CRITICAL for you. It prevents MongoDB Injection attacks (where hackers login without a password).
+
+3. The Logic
+
+bcryptjs: Hashes passwords (never store plain text).
+jsonwebtoken: Handles authentication sessions.
+joi: Validates data before it touches your database (e.g., ensures email looks like an email).
+
+4. The Professionalism
+
+winston & morgan: For logging. console.log is for amateurs; winston creates audit trails that companies need.
