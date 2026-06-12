@@ -1,27 +1,79 @@
-npm install express mongoose dotenv cors helmet xss-clean hpp express-mongo-sanitize express-rate-limit bcryptjs jsonwebtoken joi winston morgan
+# Install all dependencies
+npm install express mysql2 prisma @prisma/client mongoose express-mongo-sanitize dotenv cors helmet xss-clean hpp express-rate-limit bcryptjs jsonwebtoken joi winston morgan
+
+# Initialize Prisma (for MySQL)
+npx prisma init
 
 
-1. The Foundation
+# ==========================================
+# DUAL DATABASE SUPPORT
+# ==========================================
 
-express: The standard web server.
-mongoose: Strict data modeling for MongoDB (keeps data clean).
-dotenv: Manages secrets (API keys) securely.
+This auth service supports BOTH MySQL and MongoDB.
+Set DB_PROVIDER in .env to switch between them:
+- DB_PROVIDER=mysql  (uses Prisma ORM)
+- DB_PROVIDER=mongodb (uses Mongoose)
 
-2. The Security Shield (Your Cybersecurity Edge)
+1. MySQL Database (Prisma)
+
+mysql2: MySQL client for Node.js with promise support.
+prisma & @prisma/client: Modern ORM for type-safe database access.
+Why MySQL: Structured schema, relational integrity, ACID compliance.
+
+2. MongoDB Database (Mongoose)
+
+mongoose: ODM for MongoDB with strict data modeling.
+express-mongo-sanitize: Prevents MongoDB Injection attacks.
+
+
+3. Security
 
 helmet: Hides server info and sets secure headers.
 cors: Controls who can talk to your API.
-express-rate-limit: Stops hackers from brute-forcing passwords.
 xss-clean: Cleans user input to prevent script attacks.
 hpp: Prevents "Parameter Pollution" attacks.
-express-mongo-sanitize: CRITICAL for you. It prevents MongoDB Injection attacks (where hackers login without a password).
+express-mongo-sanitize: CRITICAL for MongoDB. Prevents NoSQL injection.
 
-3. The Logic
+
+4. Authentication
 
 bcryptjs: Hashes passwords (never store plain text).
 jsonwebtoken: Handles authentication sessions.
-joi: Validates data before it touches your database (e.g., ensures email looks like an email).
 
-4. The Professionalism
 
-winston & morgan: For logging. console.log is for amateurs; winston creates audit trails that companies need.
+5. Additional Dependencies
+
+dotenv: Manages secrets (API keys) securely.
+joi: Validates data before it touches your database.
+winston & morgan: Professional logging with audit trails.
+express-rate-limit: Stops brute-force attacks.
+
+
+# ==========================================
+# CONFIGURATION
+# ==========================================
+
+Copy .env.example to .env and configure:
+
+# Database Provider: mysql | mongodb
+DB_PROVIDER=mysql
+
+# MySQL (Prisma)
+DATABASE_URL="mysql://user:password@host:port/database"
+
+# MongoDB (Mongoose)
+MONGODB_URI="mongodb://user:password@host:port/database"
+
+# JWT
+JWT_SECRET=your-secret-key
+JWT_EXPIRES_IN=7d
+JWT_REFRESH_EXPIRES_IN=30d
+
+
+# ==========================================
+# PRISMA COMMANDS (MySQL)
+# ==========================================
+
+npm run prisma:generate   # Generate Prisma client
+npm run prisma:migrate    # Create migrations
+npm run prisma:push       # Push schema to database

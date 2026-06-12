@@ -1,0 +1,49 @@
+// This is your Prisma schema file,
+// learn more about it in our docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        DateTime  @id @default(now())
+  email     String    @unique
+  password  String
+  role      String    @default("user")
+  isVerified Boolean  @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  
+  tokens         Token[]
+  passwordResets PasswordReset?
+}
+
+model Token {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    Int
+  type      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+}
+
+model PasswordReset {
+  id        String   @id @default(uuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  
+  user   User   @relation(fields: [email], references: [email], onDelete: Cascade)
+  
+  @@index([email])
+}
